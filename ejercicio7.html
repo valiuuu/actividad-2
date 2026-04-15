@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 7</title>
+</head>
+<body>
+
+<h2>Validación de números</h2>
+
+<button onclick="validAr()">Ejecutar</button>
+
+<script>
+function validAr(){
+    let negativos = 0;
+    let positivos = 0;
+    let multiplos15 = 0;
+    let sumPar = 0;
+
+    for(let i = 0; i < 10; i++){
+        let num = parseInt(prompt("Ingrese el número " + (i + 1) + ":"));
+
+        if (isNaN(num)){
+            alert("Número inválido, intenta otra vez");
+            i--;
+            continue;
+        }
+
+        if (num > 0){
+            positivos++;
+        } else if (num < 0){
+            negativos++;
+        }
+
+        if (num % 15 === 0){
+            multiplos15++;
+        }
+
+        if (num % 2 === 0){
+            sumPar += num;
+        }
+    }
+
+    console.log("Negativos:", negativos);
+    console.log("Positivos:", positivos);
+    console.log("Múltiplos de 15:", multiplos15);
+    console.log("Suma de pares:", sumPar);
+
+    alert(
+        "Resultados:\n" +
+        "Negativos: " + negativos + "\n" +
+        "Positivos: " + positivos + "\n" +
+        "Múltiplos de 15: " + multiplos15 + "\n" +
+        "Suma de pares: " + sumPar
+    );
+}
+</script>
+
+</body>
+</html>
